@@ -1,0 +1,3287 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Ongkir Internasional | Bandung 40286</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17233a;
+        --muted: #53627a;
+        --line: #e2e8f2;
+        --accent: #234fc3;
+        --accent-strong: #1b3d9f;
+        --surface: #fff;
+        --canvas: #f5f7fb;
+        --radius: 20px;
+        --shadow: 0 12px 32px #172a5310;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--ink);
+        font:
+          15px/1.5 system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+
+      a {
+        color: var(--accent-strong);
+        text-underline-offset: 3px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid #4169e1;
+        outline-offset: 3px;
+      }
+
+      .container {
+        width: min(1400px, calc(100% - 72px));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .header-inner {
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-weight: 750;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        flex: none;
+        border-radius: 10px;
+        background: #e6edff;
+        color: var(--accent-strong);
+      }
+
+      .brand-mark::before {
+        content: "";
+        width: 16px;
+        height: 15px;
+        border: 2px solid currentColor;
+        border-radius: 3px;
+        background: linear-gradient(currentColor, currentColor) center top / 2px
+          6px no-repeat;
+      }
+
+      .print-button {
+        padding: 8px 14px;
+        border: 1px solid #cbd5e7;
+        border-radius: 9px;
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 650;
+        white-space: nowrap;
+      }
+
+      .print-button:hover {
+        background: #eef3ff;
+        border-color: #aabde9;
+      }
+      main {
+        padding-block: 32px 24px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 28px 44px;
+        padding: clamp(26px, 4vw, 52px);
+        border: 1px solid #213963;
+        border-radius: 24px;
+        background-color: #13274a;
+        background-image:
+          radial-gradient(ellipse at 95% 10%, #3b63cb96, transparent 57%),
+          linear-gradient(115deg, #fff0 48%, #365bb229),
+          repeating-linear-gradient(
+            0deg,
+            #ffffff08 0 1px,
+            transparent 1px 28px
+          ),
+          repeating-linear-gradient(
+            90deg,
+            #ffffff08 0 1px,
+            transparent 1px 28px
+          );
+        color: #fff;
+        box-shadow: 0 14px 32px #152d5926;
+      }
+
+      .origin {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        padding: 5px 11px;
+        border: 1px solid #a9c1f64d;
+        border-radius: 999px;
+        background: #152a55b3;
+        color: #eef3ff;
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .origin::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #acc5ff;
+      }
+
+      h1,
+      h2,
+      p,
+      dl,
+      dd {
+        margin: 0;
+      }
+
+      h1 {
+        margin-block: 12px 8px;
+        font-size: clamp(32px, 4.8vw, 60px);
+        line-height: 1.06;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+      }
+
+      .hero p {
+        color: #e0e9ff;
+      }
+      .hero p.origin {
+        color: #eef3ff;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(72px, 1fr));
+        gap: 14px;
+        min-width: 0;
+        padding: 16px 18px;
+        border: 1px solid #a9c1f64d;
+        border-radius: 14px;
+        background: #132753bb;
+      }
+
+      .stats div + div {
+        border-left: 1px solid #a9c1f64d;
+        padding-left: 14px;
+      }
+      .stats div {
+        display: flex;
+        flex-direction: column-reverse;
+      }
+      .stats dt {
+        color: #e0e9ff;
+        font-size: 12px;
+      }
+      .stats dd {
+        font-size: 26px;
+        font-weight: 750;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .panel {
+        margin-top: 22px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .filters {
+        padding: 20px 24px 22px;
+      }
+
+      .filter-heading,
+      .results-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+      }
+
+      h2 {
+        font-size: 19px;
+        line-height: 1.3;
+        letter-spacing: -0.025em;
+      }
+
+      .reset {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--accent-strong);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .reset:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .filter-fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 15px;
+      }
+
+      label {
+        display: block;
+        min-width: 0;
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      label input,
+      label select {
+        width: 100%;
+        height: 44px;
+        margin-top: 6px;
+        padding: 0 11px;
+        border: 1px solid #cbd5e7;
+        border-radius: 9px;
+        background-color: #fafbfe;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      label input::placeholder {
+        color: #616e84;
+      }
+      label input:hover,
+      label select:hover {
+        border-color: #8da2ca;
+      }
+      label input:focus,
+      label select:focus {
+        border-color: var(--accent);
+        background-color: var(--surface);
+      }
+
+      .results-heading {
+        padding: 19px 24px 16px;
+      }
+      .result-count {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .results-help {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .scroll-help {
+        display: none;
+      }
+
+      .table-scroll {
+        overflow: auto;
+        max-height: 65vh;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        scrollbar-color: #aabbd9 #f0f4fb;
+      }
+
+      .table-scroll:focus-visible {
+        outline-offset: -3px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-variant-numeric: tabular-nums;
+      }
+
+      th,
+      td {
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--line);
+        text-align: right;
+        vertical-align: top;
+        white-space: nowrap;
+      }
+
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #eef3fc;
+        color: #263b62;
+        font-size: 13px;
+        font-weight: 750;
+      }
+
+      tr > :first-child {
+        position: sticky;
+        left: 0;
+        padding-left: 24px;
+        border-right: 1px solid var(--line);
+        text-align: left;
+      }
+
+      tr > :last-child {
+        padding-right: 24px;
+      }
+      thead th:first-child {
+        z-index: 3;
+      }
+      tbody th {
+        z-index: 1;
+        font-size: 14px;
+        font-weight: 700;
+        white-space: normal;
+        min-width: 125px;
+      }
+      tbody tr {
+        --row: #fff;
+      }
+      tbody tr:nth-child(even) {
+        --row: #fafbfe;
+      }
+      tbody tr:hover,
+      tbody tr:focus-within {
+        --row: #f0f5ff;
+      }
+      tbody tr > * {
+        background-color: var(--row);
+      }
+      tbody tr:last-child > * {
+        border-bottom: 0;
+      }
+
+      .cell-note {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      summary {
+        list-style: none;
+        border-radius: 4px;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:hover .price {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .price {
+        color: var(--accent-strong);
+        font-size: 14px;
+        font-weight: 750;
+      }
+      .price::after {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin: 0 3px 3px 8px;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(45deg);
+      }
+
+      details[open] .price::after {
+        transform: translateY(2px) rotate(225deg);
+      }
+
+      .services {
+        margin: 9px 0 0;
+        padding: 7px 9px;
+        list-style: none;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .services li {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .services li + li {
+        margin-top: 5px;
+        padding-top: 5px;
+        border-top: 1px solid var(--line);
+      }
+      .services strong {
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .unavailable {
+        color: var(--muted);
+      }
+
+      .empty-state {
+        border-top: 1px solid var(--line);
+        padding: 42px 24px;
+        text-align: center;
+      }
+      .empty-state p + p {
+        margin-top: 5px;
+        color: var(--muted);
+      }
+      .results-note {
+        padding: 12px 24px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 5px 24px;
+        padding: 18px 0 4px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      footer p:last-child {
+        max-width: 76ch;
+      }
+
+      @media (max-width: 1100px) {
+        .scroll-help {
+          display: inline;
+        }
+      }
+
+      @media (max-width: 820px) {
+        .container {
+          width: calc(100% - 40px);
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          align-items: start;
+        }
+        .stats {
+          justify-self: start;
+        }
+        .filter-fields {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 520px) {
+        .container {
+          width: calc(100% - 28px);
+        }
+        .header-inner {
+          min-height: 64px;
+        }
+        main {
+          padding-top: 16px;
+        }
+        .hero {
+          padding: 23px 20px;
+          gap: 18px;
+          border-radius: 18px;
+        }
+        .stats {
+          justify-self: stretch;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          padding: 12px;
+          gap: 9px;
+        }
+        .stats div + div {
+          padding-left: 9px;
+        }
+        .stats dd {
+          font-size: 22px;
+        }
+        .panel {
+          margin-top: 14px;
+          border-radius: 16px;
+        }
+        .filters,
+        .results-heading,
+        .results-note {
+          padding-inline: 15px;
+        }
+        .filter-fields {
+          gap: 11px;
+        }
+        .filter-fields label:first-child {
+          grid-column: 1 / -1;
+        }
+        label input,
+        label select {
+          font-size: 16px;
+        }
+        th,
+        td {
+          padding: 10px;
+        }
+        tr > :first-child {
+          padding-left: 15px;
+        }
+        tr > :last-child {
+          padding-right: 15px;
+        }
+        tbody th {
+          min-width: 105px;
+          max-width: 125px;
+        }
+      }
+
+      @media print {
+        @page {
+          size: A4 landscape;
+          margin: 8mm;
+        }
+        body {
+          background: #fff;
+          color: #000;
+        }
+        .container {
+          width: 100%;
+        }
+        main {
+          padding: 0;
+        }
+        .site-header,
+        .filters,
+        .results-help,
+        .results-note {
+          display: none;
+        }
+        .hero,
+        .panel,
+        .stats,
+        .origin {
+          background: none;
+          color: #000;
+          border: 0;
+          box-shadow: none;
+        }
+        .hero {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 12px;
+          padding: 0;
+        }
+        .hero p,
+        .hero p.origin,
+        .stats dt {
+          color: #000;
+        }
+        .hero p.origin,
+        .stats {
+          padding: 0;
+        }
+        .origin::before {
+          display: none;
+        }
+        h1 {
+          font-size: 24px;
+        }
+        .panel {
+          margin-top: 8px;
+        }
+        .results-heading {
+          padding: 0 0 5px;
+        }
+        .table-scroll {
+          max-height: none;
+          overflow: visible;
+        }
+        thead th,
+        tr > :first-child {
+          position: static;
+        }
+        tr {
+          break-inside: avoid;
+        }
+        th,
+        td,
+        tr > :first-child,
+        tr > :last-child {
+          padding: 3px 5px;
+        }
+        th,
+        td,
+        thead th,
+        tbody th,
+        .cell-note,
+        .price,
+        .services li {
+          font-size: 9px;
+        }
+        tbody th {
+          min-width: 0;
+        }
+        .price::after {
+          display: none;
+        }
+        footer {
+          padding-top: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <span class="brand"
+          ><span class="brand-mark" aria-hidden="true"></span>Ongkir
+          Bandung</span
+        >
+        <button class="print-button" type="button" id="print">
+          Cetak / PDF
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="origin">Asal pengiriman · Bandung 40286</p>
+          <h1 id="title">Ongkir internasional</h1>
+          <p>Bandingkan tarif dan estimasi kirim paket Pos Indonesia.</p>
+        </div>
+        <dl class="stats">
+          <div>
+            <dt>Negara</dt>
+            <dd id="country-total"></dd>
+          </div>
+          <div>
+            <dt>Ukuran dus</dt>
+            <dd id="box-total"></dd>
+          </div>
+          <div>
+            <dt>Tarif</dt>
+            <dd id="rate-total"></dd>
+          </div>
+        </dl>
+      </section>
+
+      <form class="panel filters" id="filters" aria-labelledby="filter-title">
+        <div class="filter-heading">
+          <h2 id="filter-title">Filter tarif</h2>
+          <button class="reset" type="reset" id="reset" hidden>
+            Atur ulang
+          </button>
+        </div>
+        <div class="filter-fields">
+          <label
+            >Negara tujuan
+            <input id="q" type="search" placeholder="Cari negara atau kode" />
+          </label>
+          <label
+            >Ukuran dus
+            <select id="box">
+              <option value="-1">Semua dus</option>
+            </select>
+          </label>
+          <label
+            >Urutkan layanan
+            <select id="mode">
+              <option value="cheapest">Termurah</option>
+              <option value="fastest">Tercepat</option>
+            </select>
+          </label>
+          <label
+            >Estimasi maksimal
+            <select id="days">
+              <option value="999">Semua durasi</option>
+              <option value="5">5 hari</option>
+              <option value="7">7 hari</option>
+              <option value="14">14 hari</option>
+              <option value="30">30 hari</option>
+            </select>
+          </label>
+        </div>
+      </form>
+
+      <section class="panel" aria-labelledby="results-title">
+        <div class="results-heading">
+          <div>
+            <h2 id="results-title">Perbandingan tarif</h2>
+            <p class="results-help" id="table-help">
+              Pilih harga untuk melihat rincian layanan.<span
+                class="scroll-help"
+              >
+                Geser untuk melihat dus lainnya.</span
+              >
+            </p>
+          </div>
+          <p class="result-count" role="status" id="msg"></p>
+        </div>
+        <div
+          class="table-scroll"
+          id="table-scroll"
+          role="region"
+          aria-labelledby="results-title"
+          aria-describedby="table-help"
+          tabindex="0"
+        >
+          <table id="tbl" aria-labelledby="results-title"></table>
+        </div>
+        <div class="empty-state" id="empty" hidden>
+          <p><strong>Negara tujuan tidak ditemukan</strong></p>
+          <p>Coba nama lain atau gunakan kode negara, misalnya JP atau US.</p>
+        </div>
+        <p class="results-note" id="results-note">
+          Tanda — berarti tidak ada layanan yang sesuai filter.
+        </p>
+      </section>
+
+      <footer>
+        <p>
+          Sumber
+          <a href="https://www.posindonesia.co.id/id/check-tarif"
+            >Hitung Tarif Pos Indonesia</a
+          >
+          · <time datetime="2026-12-17">17 Desember 2026</time>
+        </p>
+        <p>
+          Estimasi saat pengecekan untuk jenis Paket dengan nilai barang Rp0.
+          Tarif tidak diperbarui otomatis. Pajak dan bea masuk tujuan belum
+          termasuk.
+        </p>
+      </footer>
+    </main>
+    <script>
+      const db = [
+          {
+            name: "Afganistan",
+            code: "AF",
+            alias: "Afghanistan AFGHANISTAN",
+            s: [],
+          },
+          {
+            name: "Afrika Selatan",
+            code: "ZA",
+            alias: "South Africa",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [362444, 489425, 806980, 1124434, 1441888] },
+              { n: "Pos Ekspor", d: 7, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "ePacket LX Prime", d: 9, v: [1029198] },
+              { n: "Paketpos Cepat LN", d: 9, v: [1119683, 1754085, 3022385, 3656787, 5559489, 7144737] },
+              { n: "R LN", d: 9, v: [1158606] },
+            ],
+          },
+          {
+            name: "Albania",
+            code: "AL",
+            alias: "Albania ALBANIA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 8, v: [749657, 1305201, 2102880, 2501214, 3697227, 4694073] },
+              { n: "Pos Ekspor", d: 6, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "R LN", d: 8, v: [1549863] },
+            ],
+          },
+          {
+            name: "Aljazair",
+            code: "DZ",
+            alias: "Algeria ALGERIA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 9, v: [917483, 1482126, 2481500, 3002670, 4566687, 5869866] },
+              { n: "R LN", d: 9, v: [1184892] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Amerika Serikat",
+            code: "US",
+            alias: "USA United States",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [718821, 1528632, 2672073, 3381795, 4942779, 6361212] },
+            ],
+          },
+          {
+            name: "Andorra",
+            code: "AD",
+            alias: "Andorra ANDORRA",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Angola",
+            code: "AO",
+            alias: "Angola ANGOLA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [664429, 994319, 1818284, 2642249, 3466112] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Anguilla",
+            code: "AI",
+            alias: "Anguilla ANGUILLA",
+            s: [
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Antigua dan Barbuda",
+            code: "AG",
+            alias: "Antigua and Barbuda ANTIGUA AND BARBUDA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [410466, 616407, 1133735, 1651064, 2166775] },
+              { n: "Paketpos Cepat LN", d: 9, v: [1038297, 1690898, 2996099, 3648194, 5605995, 7237244] },
+              { n: "R LN", d: 9, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Antillen Belanda",
+            code: "AN",
+            alias: "NETHERLANDS ANTILLES NETHERLANDS ANTILLES",
+            s: [],
+          },
+          {
+            name: "Arab Saudi",
+            code: "SA",
+            alias: "Saudi Arabia KSA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 8, v: [482247, 898779, 1454829, 1732854, 2567940, 3262497] },
+              { n: "EMS Barang", d: 5, v: [757239, 1023132, 1448763, 1714656, 2299014, 2830800] },
+              { n: "Pos Ekspor", d: 5, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "R LN", d: 8, v: [1120188] },
+              { n: "ePacket LX Prime", d: 8, v: [1183881] },
+            ],
+          },
+          {
+            name: "Argentina",
+            code: "AR",
+            alias: "",
+            s: [
+              { n: "Paketpos Cepat LN", d: 9, v: [1201068, 2519412, 4277541, 5157111, 7794810, 9992724] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+              { n: "R LN", d: 9, v: [1684326] },
+            ],
+          },
+          {
+            name: "Armenia",
+            code: "AM",
+            alias: "Armenia ARMENIA",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 10, v: [973088, 1892592, 3134100, 3755865, 5619138, 7172034] },
+              { n: "R LN", d: 10, v: [1209156] },
+            ],
+          },
+          {
+            name: "Aruba",
+            code: "AW",
+            alias: "Aruba ARUBA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [948318, 1520544, 2663985, 3235706, 4951373, 6380927] },
+              { n: "ePacket LX Prime", d: 10, v: [1579182] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Australia",
+            code: "AU",
+            alias: "",
+            s: [
+              { n: "Paketpos Biasa LN", d: 60, v: [281968, 365578, 573136, 782211, 989668] },
+              { n: "Pos Ekspor", d: 5, v: [624798, 1231398, 1893603, 2300025, 3193749, 4025802] },
+              { n: "Paketpos Cepat LN", d: 8, v: [697085, 1106034, 1762679, 2117540, 3183134, 4070792] },
+              { n: "EMS Barang", d: 7, v: [886647, 1139397, 1570083, 1959318, 2901570, 3757887] },
+              { n: "ePacket LP APP", d: 8, v: [899790] },
+            ],
+          },
+          {
+            name: "Austria",
+            code: "AT",
+            alias: "Austria AUSTRIA",
+            s: [
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 8, v: [1192980] },
+            ],
+          },
+          {
+            name: "Azerbaijan",
+            code: "AZ",
+            alias: "Azerbaijan AZERBAIJAN",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 8, v: [918999, 1434609, 2466335, 2981945, 4528775, 5817800] },
+              { n: "R LN", d: 8, v: [1022121] },
+            ],
+          },
+          {
+            name: "Bahama",
+            code: "BS",
+            alias: "Bahamas BAHAMAS",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [443020, 653612, 1178624, 1703636, 2228750] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1050429, 1708590, 3024912, 3683073, 5657556, 7302959] },
+              { n: "R LN", d: 10, v: [1294919] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Bahrain",
+            code: "BH",
+            alias: "Bahrain BAHRAIN",
+            s: [
+              { n: "Paketpos Biasa LN", d: 60, v: [244763, 316039, 491043, 667563, 844084] },
+              { n: "Pos Ekspor", d: 5, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 8, v: [933153, 1466961, 2535083, 3068891, 4671326, 6006351] },
+              { n: "R LN", d: 9, v: [981681] },
+            ],
+          },
+          {
+            name: "Bangladesh",
+            code: "BD",
+            alias: "Bangladesh BANGLADESH",
+            s: [
+              { n: "Paketpos Biasa LN", d: 45, v: [311388, 435236, 743489, 1051642, 1359896] },
+              { n: "Paketpos Cepat LN", d: 8, v: [543918, 1043352, 1709601, 2042220, 3041088, 3874152] },
+              { n: "EMS Barang", d: 7, v: [662205, 1061550, 1702524, 2229255, 2965263, 3634545] },
+              { n: "R LN", d: 8, v: [894735] },
+            ],
+          },
+          {
+            name: "Barbados",
+            code: "BB",
+            alias: "Barbados BARBADOS",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [650477, 1009787, 1906544, 2801784, 3698440] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1114628, 1801097, 3174035, 3860504, 5919911, 7636083] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Belanda",
+            code: "NL",
+            alias: "Netherlands Holland",
+            s: [
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 8, v: [1116559] },
+            ],
+          },
+          {
+            name: "Belarus",
+            code: "BY",
+            alias: "Belarus BELARUS",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [1038297, 2007846, 3299904, 3945933, 5885031, 7501620] },
+              { n: "R LN", d: 10, v: [1268805] },
+            ],
+          },
+          {
+            name: "Belgia",
+            code: "BE",
+            alias: "Belgium BELGIUM",
+            s: [
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 8, v: [1232409] },
+            ],
+          },
+          {
+            name: "Belize",
+            code: "BZ",
+            alias: "Belize BELIZE",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [836400, 1274669, 2372716, 3469247, 4565777] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1089353, 1734876, 3025418, 3670941, 5607512, 7221068] },
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Benin",
+            code: "BJ",
+            alias: "Benin BENIN",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [432203, 638143, 1155371, 1671183, 2186894] },
+              { n: "Paketpos Cepat LN", d: 10, v: [887658, 1429554, 2513852, 3056253, 4682447, 6037692] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Bermuda",
+            code: "BM",
+            alias: "Bermuda BERMUDA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [693849, 1028389, 1864790, 2702605, 3538904] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1050935, 1673711, 2919263, 3542039, 5410367, 6967307] },
+              { n: "R LN", d: 10, v: [1279926] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Bhutan",
+            code: "BT",
+            alias: "Bhutan BHUTAN",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Bolivia",
+            code: "BO",
+            alias: "Bolivia, Plurinational State of BOLIVIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [546749, 737221, 1211178, 1685135, 2158991] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1195002, 1901186, 3313553, 4019736, 6138792, 7904504] },
+              { n: "R LN", d: 10, v: [1564017] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Bonaire",
+            code: "XB",
+            alias: "BONAIRE BONAIRE",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Bosnia dan Herzegovina",
+            code: "BA",
+            alias: "Bosnia and Herzegovina BOSNIA AND HERZEGOVINA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [401165, 498726, 740355, 981984, 1223613] },
+              { n: "Pos Ekspor", d: 6, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 10, v: [878559, 1690392, 2793393, 3344388, 4998384, 6376377] },
+              { n: "R LN", d: 10, v: [1361817] },
+            ],
+          },
+          {
+            name: "Botswana",
+            code: "BW",
+            alias: "Botswana BOTSWANA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [446053, 602556, 992802, 1383048, 1773395] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1087836, 2282838, 3875163, 4671831, 7060824, 9051483] },
+              { n: "R LN", d: 10, v: [1395180] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Brasil",
+            code: "BR",
+            alias: "Brazil",
+            s: [
+              { n: "Paketpos Biasa LN", d: 50, v: [531281, 779077, 1400134, 2019574, 2640631] },
+              { n: "Paketpos Cepat LN", d: 9, v: [1232409, 2490093, 4167342, 5006472, 7522851, 9619665] },
+              { n: "ePacket LX Prime", d: 9, v: [1332498] },
+              { n: "R LN", d: 9, v: [1354740] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Brunei",
+            code: "BN",
+            alias: "Brunei Darussalam BRUNEI DARUSSALAM",
+            s: [
+              { n: "EMS Barang", d: 5, v: [562116, 1070649, 1789470, 2255541, 3185661, 4030857] },
+              { n: "Paketpos Cepat LN", d: 6, v: [606095, 1040319, 1733865, 2080638, 3120957, 3987384] },
+              { n: "R LN", d: 6, v: [780492] },
+              { n: "Pos Ekspor", d: 5, v: [974604, 1178826, 2133210, 2728689, 4038945, 5230914] },
+            ],
+          },
+          {
+            name: "Bulgaria",
+            code: "BG",
+            alias: "Bulgaria BULGARIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 60, v: [373261, 501860, 820932, 1139903, 1458974] },
+              { n: "Paketpos Cepat LN", d: 9, v: [894735, 1420455, 2390510, 2889438, 4385213, 5631776] },
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1184892] },
+            ],
+          },
+          {
+            name: "Burkina Faso",
+            code: "BF",
+            alias: "Burkina Faso BURKINA FASO",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [535931, 771292, 1362929, 1953050, 2543069] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1004934, 1603952, 2801481, 3399993, 5196035, 6692820] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [2428422, 3782151, 5946702, 7257969, 10009911, 12511125] },
+            ],
+          },
+          {
+            name: "Burundi",
+            code: "BI",
+            alias: "Burundi BURUNDI",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [506511, 659779, 1042341, 1424903, 1807466] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1021110, 1592831, 2736272, 3308498, 5023659, 6453213] },
+              { n: "R LN", d: 10, v: [1158606] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Ceko",
+            code: "CZ",
+            alias: "Czechia CZECH REP",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1248585] },
+            ],
+          },
+          {
+            name: "Chad",
+            code: "TD",
+            alias: "Chad CHAD",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [1213200, 1960329, 3455093, 4202727, 6444620, 8312948] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Cile",
+            code: "CL",
+            alias: "Chile CHILE",
+            s: [
+              { n: "Paketpos Cepat LN", d: 9, v: [958428, 1755096, 2864163, 3419202, 5083308, 6469389] },
+              { n: "R LN", d: 9, v: [1377063] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Curaçao",
+            code: "CW",
+            alias: "Curaçao CURACAO",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [989769, 1578171, 2755986, 3344894, 5111111, 6583127] },
+            ],
+          },
+          {
+            name: "Côte d’Ivoire",
+            code: "CI",
+            alias: "Côte d'Ivoire COTE D_IVOIRE",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [556050, 791512, 1380015, 1968518, 2557021] },
+              { n: "Paketpos Cepat LN", d: 10, v: [885636, 1399224, 2426906, 2940494, 4482269, 5766744] },
+              { n: "R LN", d: 10, v: [1482126] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Denmark",
+            code: "DK",
+            alias: "Denmark DENMARK",
+            s: [
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 8, v: [1232409] },
+            ],
+          },
+          {
+            name: "Dominika",
+            code: "DM",
+            alias: "Dominica DOMINICA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [410466, 616407, 1133735, 1651064, 2166775] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1336542, 2181233, 3871119, 4716315, 7251398, 9363882] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Ekuador",
+            code: "EC",
+            alias: "Ecuador ECUADOR",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [571518, 808497, 1401650, 1994804, 2586441] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1043352, 1663095, 2903087, 3523335, 5383070, 6932933] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "El Salvador",
+            code: "SV",
+            alias: "El Salvador EL SALVADOR",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [452321, 673730, 1225130, 1778046, 2330962] },
+              { n: "Paketpos Cepat LN", d: 10, v: [969549, 1689381, 2883372, 3479862, 5271354, 6763590] },
+              { n: "R LN", d: 10, v: [1556940] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Eritrea",
+            code: "ER",
+            alias: "Eritrea ERITREA",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 10, v: [983198, 1552391, 2690271, 3258959, 4966032, 6388509] },
+              { n: "R LN", d: 10, v: [1380015] },
+            ],
+          },
+          {
+            name: "Estonia",
+            code: "EE",
+            alias: "Estonia ESTONIA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [958934, 1508412, 2606864, 3155837, 4803261, 6176199] },
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 10, v: [1273860] },
+              { n: "ePacket LX Prime", d: 10, v: [1290036] },
+            ],
+          },
+          {
+            name: "eSwatini",
+            code: "SZ",
+            alias: "Eswatini SWAZILAND",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [350109, 503377, 889073, 1276185, 1661882] },
+              { n: "R LN", d: 10, v: [1371806] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Etiopia",
+            code: "ET",
+            alias: "Ethiopia ETHIOPIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [684548, 1046992, 1956083, 2865275, 3774366] },
+              { n: "Paketpos Cepat LN", d: 10, v: [993813, 1592831, 2790866, 3390389, 5187441, 6685238] },
+              { n: "R LN", d: 10, v: [1013022] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Fiji",
+            code: "FJ",
+            alias: "Fiji FIJI",
+            s: [
+              { n: "Paketpos Biasa LN", d: 60, v: [281968, 379529, 622675, 867337, 1110482] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1167200, 1881977, 3311531, 4026308, 6170639, 7957581] },
+              { n: "R LN", d: 10, v: [1527661] },
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Filipina",
+            code: "PH",
+            alias: "Philippines PHILIPPINES",
+            s: [
+              { n: "ePacket LP APP", d: 6, v: [651084] },
+              { n: "Pos Ekspor", d: 5, v: [974604, 1178826, 2133210, 2728689, 4038945, 5230914] },
+            ],
+          },
+          {
+            name: "Finlandia",
+            code: "FI",
+            alias: "Finland FINLAND (INCL THE ALAND ISLANDS)",
+            s: [
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1230387] },
+            ],
+          },
+          {
+            name: "Gabon",
+            code: "GA",
+            alias: "Gabon GABON",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [520463, 758958, 1355246, 1953050, 2549338] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1230387, 1981560, 3484917, 4236596, 6491126, 8370069] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Gambia",
+            code: "GM",
+            alias: "Gambia GAMBIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [570002, 831750, 1488394, 2145039, 2800167] },
+              { n: "Paketpos Cepat LN", d: 10, v: [924560, 1459379, 2529522, 3064341, 4669809, 6007362] },
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Georgia",
+            code: "GE",
+            alias: "Georgia GEORGIA",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 8, v: [1002407, 1918878, 3151287, 3767997, 5617116, 7158891] },
+              { n: "R LN", d: 8, v: [1473027] },
+            ],
+          },
+          {
+            name: "Ghana",
+            code: "GH",
+            alias: "Ghana GHANA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [591637, 870471, 1568971, 2267471, 2964353] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1054473, 1616084, 2738799, 3299904, 4983725, 6386993] },
+              { n: "R LN", d: 10, v: [1473027] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Gibraltar",
+            code: "GI",
+            alias: "Gibraltar GIBRALTAR",
+            s: [
+              { n: "Paketpos Biasa LN", d: 60, v: [351626, 497210, 859653, 1221996, 1584439] },
+              { n: "Pos Ekspor", d: 6, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "ePacket LX Prime", d: 10, v: [1029198] },
+              { n: "R LN", d: 10, v: [1549863] },
+            ],
+          },
+          {
+            name: "Greenland",
+            code: "GL",
+            alias: "Greenland GREENLAND",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [467790, 618024, 992802, 1367580, 1742357] },
+              { n: "Pos Ekspor", d: 7, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+            ],
+          },
+          {
+            name: "Grenada",
+            code: "GD",
+            alias: "Grenada GRENADA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [424418, 639660, 1173973, 1708287, 2242600] },
+              { n: "Paketpos Cepat LN", d: 10, v: [999374, 1613556, 2842427, 3456609, 5299662, 6835371] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Guadeloupe",
+            code: "GP",
+            alias: "Guadeloupe GUADELOUPE",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [491043, 679999, 1150821, 1623161, 2093983] },
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Guam",
+            code: "GU",
+            alias: "Guam GUAM",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [308254, 447671, 796061, 1146171, 1494561] },
+              { n: "Pos Ekspor", d: 7, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+            ],
+          },
+          {
+            name: "Guatemala",
+            code: "GT",
+            alias: "Guatemala GUATEMALA",
+            s: [
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Guernsey",
+            code: "GG",
+            alias: "Guernsey GUERNSEY",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+            ],
+          },
+          {
+            name: "Guinea",
+            code: "GN",
+            alias: "Guinea GUINEA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [1313795, 2124617, 3746766, 4557588, 6991065, 9018626] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+              { n: "R LN", d: 10, v: [2199936] },
+            ],
+          },
+          {
+            name: "Guinea Ekuatorial",
+            code: "GQ",
+            alias: "Equatorial Guinea EQUATORIAL GUINEA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [958428, 1556940, 2754470, 3353487, 5149529, 6646314] },
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Guinea-Bissau",
+            code: "GW",
+            alias: "Guinea-Bissau GUINEA-BISSAU",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [1064583, 1673205, 2890449, 3499071, 5324937, 6846492] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Guyana",
+            code: "GY",
+            alias: "Guyana GUYANA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [985220, 1570083, 2738799, 3323663, 5077242, 6538643] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Guyana Prancis",
+            code: "GF",
+            alias: "French Guiana FRENCH GUIANA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [594771, 813147, 1358279, 1903511, 2448642] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Haiti",
+            code: "HT",
+            alias: "Haiti HAITI",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [1060539, 1719711, 3039066, 3698744, 5677271, 7326212] },
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [2428422, 3782151, 5946702, 7257969, 10009911, 12511125] },
+            ],
+          },
+          {
+            name: "Honduras",
+            code: "HN",
+            alias: "Honduras HONDURAS",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [1331487, 2168090, 3840789, 4677392, 7186694, 9277947] },
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Hong Kong DAK Tiongkok",
+            code: "HK",
+            alias: "Hong Kong HONG KONG",
+            s: [
+              { n: "Paketpos Biasa LN", d: 45, v: [346975, 439886, 672214, 904542, 1136870] },
+              { n: "Paketpos Cepat LN", d: 7, v: [693546, 1123221, 1696458, 1983582, 2842932, 3559731] },
+              { n: "ePacket LP APP", d: 7, v: [765327] },
+              { n: "EMS Barang", d: 6, v: [832053, 1153551, 1600413, 1879449, 2494137, 3052209] },
+              { n: "Pos Ekspor", d: 5, v: [974604, 1178826, 2133210, 2728689, 4038945, 5230914] },
+            ],
+          },
+          {
+            name: "Hungaria",
+            code: "HU",
+            alias: "Hungary HUNGARY",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [438370, 585470, 957215, 1327342, 1698986] },
+              { n: "Paketpos Cepat LN", d: 10, v: [956912, 1463423, 2476950, 2983461, 4502994, 5769777] },
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "ePacket LX Prime", d: 10, v: [1211178] },
+              { n: "R LN", d: 10, v: [1248585] },
+            ],
+          },
+          {
+            name: "India",
+            code: "IN",
+            alias: "India INDIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 45, v: [281968, 337674, 477091, 614890, 754307] },
+              { n: "EMS Barang", d: 6, v: [689502, 1276893, 2208024, 2965263, 4069275, 5073198] },
+              { n: "ePacket LP APP", d: 8, v: [773415] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1024143, 1590303, 2722118, 3287772, 4985747, 6400641] },
+            ],
+          },
+          {
+            name: "Inggris (UK)",
+            code: "GB",
+            alias: "United Kingdom Britain",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [494076, 644310, 1022222, 1400134, 1776428] },
+              { n: "EMS Barang", d: 6, v: [994824, 1525599, 2231277, 2672073, 3651732, 4658688] },
+              { n: "Paketpos Cepat LN", d: 8, v: [1020099, 1791492, 2819679, 3334278, 4877064, 6163056] },
+              { n: "Pos Ekspor", d: 6, v: [1022121, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 8, v: [1232409] },
+              { n: "ePacket LX Prime", d: 8, v: [1261728] },
+            ],
+          },
+          {
+            name: "Irak",
+            code: "IQ",
+            alias: "Iraq IRAQ",
+            s: [],
+          },
+          {
+            name: "Iran",
+            code: "IR",
+            alias: "Iran, Islamic Republic of IRAN",
+            s: [],
+          },
+          {
+            name: "Irlandia",
+            code: "IE",
+            alias: "Ireland IRELAND",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [374879, 484775, 761991, 1039308, 1316524] },
+              { n: "Paketpos Cepat LN", d: 9, v: [886142, 1368894, 2334399, 2817152, 4265409, 5472038] },
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1232409] },
+              { n: "ePacket LX Prime", d: 9, v: [1280937] },
+            ],
+          },
+          {
+            name: "Islandia",
+            code: "IS",
+            alias: "Iceland ICELAND",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [444537, 566868, 871988, 1177107, 1480610] },
+              { n: "Pos Ekspor", d: 6, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 9, v: [974604, 1660062, 2615457, 3092649, 4524225, 5718216] },
+              { n: "R LN", d: 9, v: [1303179] },
+              { n: "ePacket LX Prime", d: 9, v: [1332498] },
+            ],
+          },
+          {
+            name: "Israel",
+            code: "IL",
+            alias: "Israel ISRAEL",
+            s: [
+              { n: "Paketpos Biasa LN", d: 60, v: [384180, 508028, 817798, 1127568, 1438855] },
+            ],
+          },
+          {
+            name: "Italia",
+            code: "IT",
+            alias: "Italy",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [322206, 410466, 628842, 847218, 1067111] },
+              { n: "EMS Barang", d: 7, v: [848229, 1307223, 2042220, 2502225, 3513225, 4432224] },
+              { n: "Paketpos Cepat LN", d: 9, v: [905856, 1394675, 2371806, 2860625, 4326575, 5548368] },
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1246563] },
+              { n: "ePacket LX Prime", d: 9, v: [1277904] },
+            ],
+          },
+          {
+            name: "Jamaika",
+            code: "JM",
+            alias: "Jamaica JAMAICA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [438370, 664429, 1229780, 1795031, 2361898] },
+              { n: "R LN", d: 10, v: [1304433] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Jepang",
+            code: "JP",
+            alias: "Japan",
+            s: [
+              { n: "Paketpos Biasa LN", d: 45, v: [319072, 402681, 611857, 820932, 1030007] },
+              { n: "EMS Barang", d: 5, v: [558072, 976626, 1542786, 1896636, 2675106, 3383817] },
+              { n: "Paketpos Cepat LN", d: 6, v: [612666, 1096935, 1741953, 2064462, 3031989, 3838767] },
+              { n: "ePacket LP APP", d: 6, v: [802734] },
+              { n: "Pos Ekspor", d: 5, v: [854295, 964494, 1479093, 1849119, 2729700, 3618369] },
+            ],
+          },
+          {
+            name: "Jerman",
+            code: "DE",
+            alias: "Germany",
+            s: [
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1139397] },
+            ],
+          },
+          {
+            name: "Jersey",
+            code: "JE",
+            alias: "Jersey JERSEY",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+            ],
+          },
+          {
+            name: "Jibuti",
+            code: "DJ",
+            alias: "Djibouti DJIBOUTI",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [690816, 1016055, 1826068, 2635980, 3447611] },
+              { n: "Paketpos Cepat LN", d: 10, v: [929109, 1766217, 2992560, 3605226, 5445246, 6977922] },
+              { n: "R LN", d: 10, v: [1348674] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kaledonia Baru",
+            code: "NC",
+            alias: "New Caledonia NEW CALEDONIA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [1311267, 2034132, 3478851, 4201211, 6368289, 8174441] },
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kamboja",
+            code: "KH",
+            alias: "Cambodia CAMBODIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 30, v: [167321, 221510, 353142, 486392, 618024] },
+              { n: "Paketpos Cepat LN", d: 7, v: [593457, 938714, 1629227, 1974483, 3010758, 3874152] },
+              { n: "R LN", d: 7, v: [705678] },
+              { n: "Pos Ekspor", d: 5, v: [835086, 883614, 1277904, 1551885, 2153430, 2818668] },
+            ],
+          },
+          {
+            name: "Kamerun",
+            code: "CM",
+            alias: "Cameroon CAMEROON",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [672214, 1020706, 1892592, 2764580, 3636567] },
+              { n: "Paketpos Cepat LN", d: 10, v: [933659, 1478588, 2568446, 3113375, 4748162, 6110484] },
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kanada",
+            code: "CA",
+            alias: "Canada",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [777459, 1657029, 2896515, 3665886, 5359311, 6898053] },
+              { n: "Paketpos Cepat LN", d: 9, v: [1080759, 2186793, 3660831, 4397850, 6608907, 8451960] },
+              { n: "ePacket LX Prime", d: 9, v: [1249930] },
+              { n: "R LN", d: 9, v: [1367883] },
+            ],
+          },
+          {
+            name: "Kazakhstan",
+            code: "KZ",
+            alias: "Kazakhstan KAZAKHSTAN",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [588604, 875122, 1590606, 2306091, 3023193] },
+              { n: "Paketpos Cepat LN", d: 9, v: [1176804, 2127144, 3498060, 4183518, 6239892, 7953537] },
+              { n: "R LN", d: 9, v: [1288014] },
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kenya",
+            code: "KE",
+            alias: "Kenya KENYA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [346975, 466273, 768259, 1068728, 1369096] },
+              { n: "Paketpos Cepat LN", d: 10, v: [964494, 1523072, 2640227, 3198804, 4874537, 6270728] },
+              { n: "R LN", d: 10, v: [1068627] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kepulauan Canaria",
+            code: "IC",
+            alias: "CANARY ISLANDS CANARY ISLANDS",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kepulauan Cayman",
+            code: "KY",
+            alias: "Cayman Islands CAYMAN ISLANDS",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [540582, 791512, 1420253, 2049095, 2676319] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1055484, 1829910, 3099726, 3733623, 5637336, 7223595] },
+              { n: "R LN", d: 10, v: [1570083] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kepulauan Cook",
+            code: "CK",
+            alias: "Cook Islands COOK ISLANDS",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kepulauan Falkland",
+            code: "FK",
+            alias: "Falkland Islands (Malvinas) FALKLAND ISLANDS MALVINAS",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [390347, 511162, 814664, 1118267, 1420253] },
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kepulauan Faroe",
+            code: "FO",
+            alias: "Faroe Islands FAROE ISLANDS",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [631976, 892106, 1542584, 2191545, 2840506] },
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kepulauan Mariana Utara",
+            code: "MP",
+            alias: "Northern Mariana Islands MARIANA ISLANDS",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+            ],
+          },
+          {
+            name: "Kepulauan Marshall",
+            code: "MH",
+            alias: "Marshall Islands MARSHALL ISLANDS",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kepulauan Pitcairn",
+            code: "PN",
+            alias: "Pitcairn PITCAIRN ISLANDS",
+            s: [],
+          },
+          {
+            name: "Kepulauan Solomon",
+            code: "SB",
+            alias: "Solomon Islands SOLOMON ISLANDS",
+            s: [
+              { n: "Paketpos Biasa LN", d: 60, v: [250930, 342325, 571518, 800712, 1030007] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1125243, 1823339, 3219024, 3916614, 6009890, 7754370] },
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kepulauan Turks dan Caicos",
+            code: "TC",
+            alias: "Turks and Caicos Islands TURKS CAY ISLANDS",
+            s: [
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kepulauan Virgin Amerika Serikat",
+            code: "VI",
+            alias: "Virgin Islands, U.S. VIRGIN ISLANDS OF THE USA",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kepulauan Virgin Britania Raya",
+            code: "VG",
+            alias: "Virgin Islands, British VIRGIN ISLANDS",
+            s: [
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kirgizstan",
+            code: "KG",
+            alias: "Kyrgyzstan KYRGYZSTAN",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 8, v: [930626, 1741953, 2967285, 3579951, 5417949, 6950625] },
+              { n: "R LN", d: 8, v: [1184892] },
+            ],
+          },
+          {
+            name: "Kiribati",
+            code: "KI",
+            alias: "Kiribati KIRIBATI",
+            s: [
+              { n: "Paketpos Biasa LN", d: 60, v: [314421, 421284, 686166, 950947, 1215829] },
+              { n: "R LN", d: 10, v: [1279926] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kolombia",
+            code: "CO",
+            alias: "Colombia COLOMBIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [520463, 774426, 1406301, 2039794, 2673185] },
+              { n: "Paketpos Cepat LN", d: 9, v: [1124232, 1787954, 3115397, 3779118, 5770788, 7430345] },
+              { n: "R LN", d: 9, v: [1349685] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Komoro",
+            code: "KM",
+            alias: "Comoros COMOROS",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [721753, 1119784, 2112586, 3106803, 4099605] },
+              { n: "R LN", d: 10, v: [1279926] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kongo - Brazzaville",
+            code: "CG",
+            alias: "Congo Republic of the Congo",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [487909, 729538, 1333509, 1935964, 2540036] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1184892, 1919384, 3388872, 4123364, 6326838, 8163320] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kongo - Kinshasa",
+            code: "CD",
+            alias: "Congo, The Democratic Republic of the Democratic Republic of the Congo",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [1083792, 1822833, 3071418, 3695205, 5566566, 7161419] },
+              { n: "R LN", d: 10, v: [1476060] },
+            ],
+          },
+          {
+            name: "Korea Selatan",
+            code: "KR",
+            alias: "Korea, Republic of KOREA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 45, v: [390347, 494076, 755824, 1016055, 1277803] },
+              { n: "EMS Barang", d: 6, v: [451917, 816888, 1229376, 1487181, 2055363, 2570973] },
+              { n: "Paketpos Cepat LN", d: 6, v: [552006, 929109, 1432587, 1683315, 2438532, 3067374] },
+              { n: "ePacket LP APP", d: 6, v: [749151] },
+              { n: "Pos Ekspor", d: 5, v: [835086, 883614, 1277904, 1551885, 2153430, 2818668] },
+            ],
+          },
+          {
+            name: "Korea Utara",
+            code: "KP",
+            alias: "Korea, Democratic People's Republic of KOREA (DPR) (NORTH KOREA)",
+            s: [
+              { n: "Paketpos Biasa LN", d: 45, v: [418251, 464656, 732571, 1000587, 1268502] },
+            ],
+          },
+          {
+            name: "Kosovo",
+            code: "KV",
+            alias: "KOSOVO KOSOVO",
+            s: [],
+          },
+          {
+            name: "Kosovo",
+            code: "XZ",
+            alias: "KOSOVO KOSOVO",
+            s: [],
+          },
+          {
+            name: "Kosta Rika",
+            code: "CR",
+            alias: "Costa Rica COSTA RICA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [470823, 721753, 1347461, 1974685, 2601910] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1133331, 1794020, 3116408, 3777096, 5760173, 7412652] },
+              { n: "R LN", d: 10, v: [1558962] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Kroasia",
+            code: "HR",
+            alias: "Croatia CROATIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [401165, 498726, 740355, 981984, 1223613] },
+              { n: "Paketpos Cepat LN", d: 10, v: [840647, 1318850, 2275256, 2752953, 4187562, 5383070] },
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "ePacket LX Prime", d: 10, v: [1207134] },
+              { n: "R LN", d: 10, v: [1268805] },
+            ],
+          },
+          {
+            name: "Kuba",
+            code: "CU",
+            alias: "Cuba CUBA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [557567, 806980, 1431071, 2055262, 2679352] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1166694, 1876922, 3297882, 4008615, 6140309, 7916636] },
+              { n: "R LN", d: 10, v: [1549863] },
+            ],
+          },
+          {
+            name: "Kuwait",
+            code: "KW",
+            alias: "Kuwait KUWAIT",
+            s: [
+              { n: "Paketpos Cepat LN", d: 9, v: [438774, 438774, 438774, 438774, 438774, 438774] },
+              { n: "Pos Ekspor", d: 5, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "R LN", d: 9, v: [923043] },
+            ],
+          },
+          {
+            name: "Laos",
+            code: "LA",
+            alias: "Lao People's Democratic Republic LAO PEOPLE_S DEM REP",
+            s: [
+              { n: "Pos Ekspor", d: 5, v: [835086, 883614, 1277904, 1551885, 2153430, 2818668] },
+            ],
+          },
+          {
+            name: "Latvia",
+            code: "LV",
+            alias: "Latvia LATVIA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [869966, 1374960, 2384444, 2888933, 4403411, 5665644] },
+              { n: "R LN", d: 10, v: [1258695] },
+              { n: "ePacket LX Prime", d: 10, v: [1482793] },
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Lebanon",
+            code: "LB",
+            alias: "Lebanon LEBANON",
+            s: [],
+          },
+          {
+            name: "Lesotho",
+            code: "LS",
+            alias: "Lesotho LESOTHO",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [461623, 624191, 1031523, 1438855, 1844570] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1152540, 1848614, 3241266, 3937845, 6027077, 7768019] },
+              { n: "R LN", d: 10, v: [1371159] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Liberia",
+            code: "LR",
+            alias: "Liberia LIBERIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [542098, 828616, 1544201, 2259686, 2975171] },
+              { n: "Paketpos Cepat LN", d: 10, v: [943263, 2086704, 3610281, 4372575, 6659457, 8564181] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Libya",
+            code: "LY",
+            alias: "Libya LIBYAN JAMAHIRIYA",
+            s: [],
+          },
+          {
+            name: "Liechtenstein",
+            code: "LI",
+            alias: "Liechtenstein LIECHTENSTEIN",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+            ],
+          },
+          {
+            name: "Lituania",
+            code: "LT",
+            alias: "Lithuania LITHUANIA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [972077, 1521050, 2619501, 3168474, 4815899, 6188837] },
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 10, v: [1248585] },
+              { n: "ePacket LX Prime", d: 10, v: [1388103] },
+            ],
+          },
+          {
+            name: "Luksemburg",
+            code: "LU",
+            alias: "Luxembourg LUXEMBOURG",
+            s: [
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1241508] },
+            ],
+          },
+          {
+            name: "Madagaskar",
+            code: "MG",
+            alias: "Madagascar MADAGASCAR",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [590121, 774426, 1234431, 1694335, 2155958] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1051946, 1650458, 2847987, 3446499, 5243046, 6739832] },
+              { n: "R LN", d: 10, v: [1068627] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Makau DAK Tiongkok",
+            code: "MO",
+            alias: "Macao MACAO",
+            s: [
+              { n: "Paketpos Biasa LN", d: 45, v: [312905, 424418, 701634, 978850, 1257684] },
+              { n: "ePacket LP APP", d: 7, v: [674337] },
+              { n: "Paketpos Cepat LN", d: 7, v: [683436, 1199046, 1887537, 2231277, 3263508, 4123869] },
+              { n: "EMS Barang", d: 3, v: [741063, 1179837, 1744986, 2097825, 2875284, 3580962] },
+              { n: "Pos Ekspor", d: 5, v: [974604, 1178826, 2133210, 2728689, 4038945, 5230914] },
+            ],
+          },
+          {
+            name: "Makedonia Utara",
+            code: "MK",
+            alias: "North Macedonia MACEDONIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [401165, 498726, 740355, 981984, 1223613] },
+              { n: "Pos Ekspor", d: 6, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 9, v: [850251, 1341092, 2323784, 2814624, 4288157, 5516016] },
+              { n: "R LN", d: 9, v: [1248585] },
+            ],
+          },
+          {
+            name: "Maladewa",
+            code: "MV",
+            alias: "Maldives MALDIVES",
+            s: [
+              { n: "Paketpos Biasa LN", d: 45, v: [449187, 650477, 1152338, 1655715, 2157474] },
+              { n: "Pos Ekspor", d: 5, v: [835086, 883614, 1277904, 1551885, 2153430, 2818668] },
+              { n: "Paketpos Cepat LN", d: 8, v: [1088847, 1734876, 3027440, 3673974, 5612567, 7228145] },
+              { n: "R LN", d: 8, v: [1156584] },
+            ],
+          },
+          {
+            name: "Malawi",
+            code: "MW",
+            alias: "Malawi MALAWI",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [621057, 899891, 1596773, 2293757, 2990639] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1030209, 1617600, 2792382, 3379773, 5141946, 6610424] },
+              { n: "R LN", d: 10, v: [1279926] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Malaysia",
+            code: "MY",
+            alias: "",
+            s: [
+              { n: "Paketpos Biasa LN", d: 30, v: [212209, 257097, 285001, 478607, 590121] },
+              { n: "Paketpos Cepat LN", d: 6, v: [317454, 532797, 819921, 963483, 1395180, 1754085] },
+              { n: "EMS Barang", d: 6, v: [350817, 593457, 888669, 1088847, 1435620, 1751052] },
+              { n: "ePacket LP APP", d: 6, v: [568182] },
+              { n: "Pos Ekspor", d: 4, v: [974604, 1178826, 2133210, 2728689, 4038945, 5230914] },
+            ],
+          },
+          {
+            name: "Mali",
+            code: "ML",
+            alias: "Mali MALI",
+            s: [
+              { n: "Paketpos Biasa LN", d: 45, v: [622675, 901408, 1599908, 2299924, 2998424] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1395180, 2257058, 3980813, 4843196, 7428828, 9583775] },
+              { n: "R LN", d: 10, v: [1473027] },
+              { n: "Pos Ekspor", d: 7, v: [2428422, 3782151, 5946702, 7257969, 10009911, 12511125] },
+            ],
+          },
+          {
+            name: "Malta",
+            code: "MT",
+            alias: "Malta MALTA",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 10, v: [1268805] },
+            ],
+          },
+          {
+            name: "Maroko",
+            code: "MA",
+            alias: "Morocco MOROCCO",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [353142, 483258, 811631, 1138386, 1465141] },
+              { n: "Paketpos Cepat LN", d: 10, v: [901812, 1415400, 2443082, 2957175, 4498445, 5782920] },
+              { n: "R LN", d: 10, v: [1184892] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Martinik",
+            code: "MQ",
+            alias: "Martinique MARTINIQUE",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [806980, 1172457, 2086199, 3001558, 3915300] },
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Mauritania",
+            code: "MR",
+            alias: "Mauritania MAURITANIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [576169, 797679, 1348977, 1900377, 2451675] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1284476, 2416290, 4140045, 5001417, 7586544, 9740985] },
+              { n: "R LN", d: 10, v: [1458873] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Mauritius",
+            code: "MU",
+            alias: "Mauritius MAURITIUS",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [305120, 435236, 763608, 1091880, 1418736] },
+              { n: "Pos Ekspor", d: 7, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1026671, 1625183, 2822207, 3420719, 5216255, 6713040] },
+              { n: "R LN", d: 10, v: [1068627] },
+              { n: "ePacket LX Prime", d: 10, v: [1390064] },
+            ],
+          },
+          {
+            name: "Mayotte",
+            code: "YT",
+            alias: "Mayotte MAYOTTE",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+            ],
+          },
+          {
+            name: "Meksiko",
+            code: "MX",
+            alias: "Mexico",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [421284, 596288, 1034657, 1472926, 1909678] },
+              { n: "Pos Ekspor", d: 7, v: [777459, 1657029, 2896515, 3665886, 5359311, 6898053] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1018583, 2046264, 3488961, 4210815, 6375366, 8178990] },
+              { n: "R LN", d: 10, v: [1311267] },
+              { n: "ePacket LX Prime", d: 10, v: [1336542] },
+            ],
+          },
+          {
+            name: "Mesir",
+            code: "EG",
+            alias: "Egypt EGYPT",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [413600, 549883, 892106, 1234431, 1576655] },
+              { n: "Pos Ekspor", d: 7, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 10, v: [969044, 1514478, 2605347, 3150782, 4787591, 6151430] },
+              { n: "R LN", d: 10, v: [1108572] },
+            ],
+          },
+          {
+            name: "Mikronesia",
+            code: "FM",
+            alias: "Micronesia, Federated States of MICRONESIA",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Moldova",
+            code: "MD",
+            alias: "Moldova, Republic of MOLDOVA",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1011000, 1591314, 2751942, 3332256, 5073198, 6523983] },
+              { n: "R LN", d: 10, v: [1184892] },
+            ],
+          },
+          {
+            name: "Monako",
+            code: "MC",
+            alias: "Monaco MONACO",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 10, v: [1549863] },
+            ],
+          },
+          {
+            name: "Mongolia",
+            code: "MN",
+            alias: "Mongolia MONGOLIA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [1082781, 1715667, 2980934, 3613820, 5511972, 7093682] },
+              { n: "R LN", d: 10, v: [1310054] },
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Montenegro",
+            code: "ME",
+            alias: "Montenegro Montenegro",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [401165, 498726, 740355, 981984, 1223613] },
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Montserrat",
+            code: "MS",
+            alias: "Montserrat MONTSERRAT",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [723269, 1121300, 2115619, 3111454, 4105772] },
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Mozambik",
+            code: "MZ",
+            alias: "Mozambique MOZAMBIQUE",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [534415, 695467, 1099665, 1503863, 1906544] },
+              { n: "Pos Ekspor", d: 7, v: [952362, 1784415, 3115902, 3923691, 5617116, 7156869] },
+              { n: "R LN", d: 10, v: [1179837] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1215222, 1918878, 3325685, 4029341, 6139298, 7897932] },
+            ],
+          },
+          {
+            name: "Myanmar (Burma)",
+            code: "MM",
+            alias: "Myanmar MYANMAR",
+            s: [
+              { n: "Paketpos Biasa LN", d: 30, v: [219994, 269533, 391864, 515812, 639660] },
+              { n: "R LN", d: 7, v: [705678] },
+              { n: "Pos Ekspor", d: 5, v: [835086, 883614, 1277904, 1551885, 2153430, 2818668] },
+              { n: "Paketpos Cepat LN", d: 7, v: [1012011, 1624172, 2848998, 3461664, 5298651, 6829811] },
+            ],
+          },
+          {
+            name: "Namibia",
+            code: "NA",
+            alias: "Namibia NAMIBIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [446053, 602556, 991286, 1380015, 1768745] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1096935, 1762173, 3092649, 3757887, 5753601, 7416696] },
+              { n: "R LN", d: 10, v: [1279926] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Nauru",
+            code: "NR",
+            alias: "Nauru NAURU",
+            s: [
+              { n: "R LN", d: 10, v: [951351] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Nepal",
+            code: "NP",
+            alias: "Nepal NEPAL",
+            s: [
+              { n: "Paketpos Biasa LN", d: 45, v: [309770, 443020, 776751, 1110988, 1445225] },
+              { n: "R LN", d: 9, v: [752184] },
+              { n: "Pos Ekspor", d: 5, v: [835086, 883614, 1277904, 1551885, 2153430, 2818668] },
+            ],
+          },
+          {
+            name: "Nevis",
+            code: "XN",
+            alias: "NEVIS NEVIS",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Niger",
+            code: "NE",
+            alias: "Niger NIGER",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [452321, 670697, 1217345, 1764094, 2312359] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1227860, 1996725, 3533951, 4302311, 6607896, 8529302] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Nigeria",
+            code: "NG",
+            alias: "Nigeria NIGERIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [421284, 577685, 966516, 1355246, 1743975] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1020605, 1582215, 2706447, 3268058, 4953900, 6358685] },
+              { n: "R LN", d: 10, v: [1158606] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Nikaragua",
+            code: "NI",
+            alias: "Nicaragua NICARAGUA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 60, v: [563835, 786861, 1342810, 1900377, 2457943] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1347663, 2189826, 3874152, 4716315, 7242804, 9348212] },
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Niue",
+            code: "NU",
+            alias: "Niue NIUE ISLAND",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Norwegia",
+            code: "NO",
+            alias: "Norway NORWAY",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [444537, 574652, 896757, 1218963, 1541067] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1043858, 1577160, 2569457, 3078495, 4604094, 5875427] },
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 10, v: [1232409] },
+            ],
+          },
+          {
+            name: "Oman",
+            code: "OM",
+            alias: "Oman OMAN",
+            s: [
+              { n: "Pos Ekspor", d: 5, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 9, v: [938714, 1480104, 2561874, 3102759, 4725414, 6078132] },
+              { n: "R LN", d: 9, v: [1067616] },
+            ],
+          },
+          {
+            name: "Pakistan",
+            code: "PK",
+            alias: "Pakistan PAKISTAN",
+            s: [
+              { n: "Paketpos Cepat LN", d: 8, v: [545940, 1008978, 1625688, 1934043, 2859108, 3630501] },
+              { n: "EMS Barang", d: 8, v: [640974, 975615, 1510434, 1845075, 2581083, 3250365] },
+              { n: "Pos Ekspor", d: 5, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "R LN", d: 8, v: [906867] },
+            ],
+          },
+          {
+            name: "Palau",
+            code: "PW",
+            alias: "Palau PALAU ISLANDS",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Panama",
+            code: "PA",
+            alias: "Panama PANAMA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [473957, 693849, 1246765, 1799681, 2351081] },
+              { n: "Paketpos Cepat LN", d: 9, v: [1064583, 1728305, 3056253, 3719975, 5711139, 7370696] },
+              { n: "R LN", d: 9, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Papua Nugini",
+            code: "PG",
+            alias: "Papua New Guinea PAPUA NEW GUINEA",
+            s: [
+              { n: "R LN", d: 8, v: [1172821] },
+              { n: "Pos Ekspor", d: 5, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+              { n: "Paketpos Cepat LN", d: 8, v: [1593336, 2531544, 4408466, 5346674, 8162309, 10508334] },
+            ],
+          },
+          {
+            name: "Paraguay",
+            code: "PY",
+            alias: "Paraguay PARAGUAY",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [518845, 766641, 1384666, 2004105, 2622130] },
+              { n: "Paketpos Cepat LN", d: 9, v: [1064583, 2089737, 3613314, 4374597, 6659457, 8563170] },
+              { n: "R LN", d: 9, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Peru",
+            code: "PE",
+            alias: "Peru PERU",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [560701, 817798, 1458974, 2100150, 2741327] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1192475, 1936065, 3320124, 4029341, 6156485, 7929273] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Polandia",
+            code: "PL",
+            alias: "Poland POLAND",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1248585] },
+            ],
+          },
+          {
+            name: "Polinesia Prancis",
+            code: "PF",
+            alias: "French Polynesia FRENCH POLYNESIA",
+            s: [
+              { n: "R LN", d: 10, v: [1158606] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1302168, 2060924, 3578435, 4337190, 6612951, 8509587] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Portugal",
+            code: "PT",
+            alias: "Portugal PORTUGAL",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1211178] },
+            ],
+          },
+          {
+            name: "Prancis",
+            code: "FR",
+            alias: "France",
+            s: [
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1252629] },
+            ],
+          },
+          {
+            name: "Puerto Riko",
+            code: "PR",
+            alias: "Puerto Rico PUERTO RICO",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Qatar",
+            code: "QA",
+            alias: "Qatar QATAR",
+            s: [
+              { n: "Paketpos Biasa LN", d: 60, v: [340808, 453838, 737221, 1019088, 1302572] },
+              { n: "Pos Ekspor", d: 5, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 9, v: [901812, 1646919, 2785305, 3354498, 5061066, 6483543] },
+              { n: "R LN", d: 9, v: [1430565] },
+            ],
+          },
+          {
+            name: "Republik Afrika Tengah",
+            code: "CF",
+            alias: "Central African Republic CENTRAL AFRICAN REP",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [526630, 740355, 1274669, 1810499, 2344812] },
+              { n: "Paketpos Cepat LN", d: 9, v: [1018583, 1618611, 2819174, 3419202, 5219288, 6719612] },
+              { n: "R LN", d: 9, v: [1380015] },
+            ],
+          },
+          {
+            name: "Republik Dominika",
+            code: "DO",
+            alias: "Dominican Republic DOMINICAN REPUBLIC",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [410466, 616407, 1133735, 1651064, 2166775] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1015550, 1646919, 2909658, 3541028, 5434631, 7012802] },
+              { n: "ePacket LX Prime", d: 10, v: [1029198] },
+              { n: "R LN", d: 10, v: [1312278] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Rumania",
+            code: "RO",
+            alias: "Romania ROMANIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [444537, 600938, 989668, 1378397, 1767127] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1043858, 1577160, 2643260, 3176057, 4775459, 6107957] },
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 10, v: [1248585] },
+            ],
+          },
+          {
+            name: "Rusia",
+            code: "RU",
+            alias: "Russian Federation RUSSIAN FEDERATION",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [1145969, 1726788, 2888933, 3469752, 5212716, 6665018] },
+              { n: "R LN", d: 10, v: [1296102] },
+            ],
+          },
+          {
+            name: "Rwanda",
+            code: "RW",
+            alias: "Rwanda RWANDA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [506511, 712452, 1226646, 1742357, 2256552] },
+              { n: "Paketpos Cepat LN", d: 10, v: [955901, 1514984, 2633150, 3192233, 4869482, 6267189] },
+              { n: "R LN", d: 10, v: [1158606] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Réunion",
+            code: "RE",
+            alias: "Réunion REUNION ISLANDS",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Saint Barthélemy",
+            code: "BL",
+            alias: "Saint Barthélemy ST. BARTHELEMY",
+            s: [],
+          },
+          {
+            name: "Saint Helena",
+            code: "SH",
+            alias: "Saint Helena, Ascension and Tristan da Cunha ST HELENA ASCENSION TRISTAN DA CUNHA",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+              { n: "R LN", d: 10, v: [1587270] },
+            ],
+          },
+          {
+            name: "Saint Kitts dan Nevis",
+            code: "KN",
+            alias: "Saint Kitts and Nevis ST. KITTS NEVIS",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [415117, 625708, 1152338, 1678867, 2205497] },
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Saint Lucia",
+            code: "LC",
+            alias: "Saint Lucia SAINT LUCIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [452321, 662913, 1189442, 1716071, 2242600] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1171244, 1901691, 3362586, 4093034, 6283871, 8109737] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Saint Pierre dan Miquelon",
+            code: "PM",
+            alias: "Saint Pierre and Miquelon ST PIERRE AND MIQUELO",
+            s: [],
+          },
+          {
+            name: "Saint Vincent dan Grenadine",
+            code: "VC",
+            alias: "Saint Vincent and the Grenadines SAINT VINCENT AND THE GRENADINES",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+              { n: "R LN", d: 10, v: [1929999] },
+            ],
+          },
+          {
+            name: "Samoa",
+            code: "WS",
+            alias: "Samoa WESTERN SAMOA",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+              { n: "R LN", d: 10, v: [2369784] },
+            ],
+          },
+          {
+            name: "Samoa Amerika",
+            code: "AS",
+            alias: "American Samoa SAMOA",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "San Marino",
+            code: "SM",
+            alias: "San Marino SAN MARINO",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+            ],
+          },
+          {
+            name: "Sao Tome dan Principe",
+            code: "ST",
+            alias: "Sao Tome and Principe SAO TOME AND PRINCIPE",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [362444, 521979, 916876, 1311874, 1708287] },
+              { n: "Pos Ekspor", d: 8, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+              { n: "R LN", d: 10, v: [1621644] },
+            ],
+          },
+          {
+            name: "Selandia Baru",
+            code: "NZ",
+            alias: "New Zealand",
+            s: [
+              { n: "EMS Barang", d: 5, v: [640974, 1167705, 2072550, 3073440, 4002549, 5226870] },
+              { n: "Pos Ekspor", d: 5, v: [835086, 1323399, 2034132, 2471895, 3432345, 4326069] },
+              { n: "ePacket LP APP", d: 9, v: [1047396] },
+            ],
+          },
+          {
+            name: "Senegal",
+            code: "SN",
+            alias: "Senegal SENEGAL",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [449187, 624191, 1060943, 1497695, 1935964] },
+              { n: "Paketpos Cepat LN", d: 10, v: [922538, 1501335, 2511324, 3041088, 4629875, 5953779] },
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Serbia",
+            code: "RS",
+            alias: "Serbia SERBIA",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "R LN", d: 10, v: [1184892] },
+              { n: "ePacket LX Prime", d: 10, v: [1397050] },
+            ],
+          },
+          {
+            name: "Seychelles",
+            code: "SC",
+            alias: "Seychelles SEYCHELLES",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [478607, 721753, 1328858, 1937582, 2544687] },
+              { n: "Pos Ekspor", d: 7, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 10, v: [942758, 1590303, 2725656, 3293838, 4996362, 6415806] },
+              { n: "R LN", d: 10, v: [1186914] },
+            ],
+          },
+          {
+            name: "Sierra Leone",
+            code: "SL",
+            alias: "Sierra Leone SIERRA LEONE",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [549883, 785244, 1370714, 1957700, 2543069] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1017066, 2210046, 3801360, 4597017, 6983988, 8972625] },
+              { n: "R LN", d: 10, v: [1501335] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Singapura",
+            code: "SG",
+            alias: "Singapore",
+            s: [
+              { n: "Paketpos Biasa LN", d: 30, v: [167321, 221510, 353142, 486392, 618024] },
+              { n: "Paketpos Cepat LN", d: 6, v: [322509, 524709, 804756, 945285, 1391136, 1772789] },
+              { n: "EMS Barang", d: 3, v: [346773, 585369, 873504, 1069638, 1406301, 1713645] },
+              { n: "ePacket LP APP", d: 6, v: [535830] },
+              { n: "Pos Ekspor", d: 4, v: [543918, 592446, 845196, 1029198, 1433598, 1801602] },
+            ],
+          },
+          {
+            name: "Sint Eustatius",
+            code: "XE",
+            alias: "ST  EUSTATIUS ST  EUSTATIUS",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+            ],
+          },
+          {
+            name: "Sint Maarten",
+            code: "XM",
+            alias: "ST. MAARTEN ST. MAARTEN",
+            s: [],
+          },
+          {
+            name: "Siprus",
+            code: "CY",
+            alias: "Cyprus CYPRUS",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [359411, 486392, 803846, 1122918, 1440372] },
+              { n: "Paketpos Cepat LN", d: 9, v: [925571, 1643886, 2703414, 3234189, 4823481, 6148902] },
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1140408] },
+              { n: "ePacket LX Prime", d: 9, v: [1195002] },
+            ],
+          },
+          {
+            name: "Slovakia",
+            code: "SK",
+            alias: "Slovakia SLOVAK REP",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [379529, 517329, 862686, 1209662, 1555019] },
+              { n: "Paketpos Cepat LN", d: 10, v: [857328, 1340081, 2305586, 2788338, 4236596, 5443730] },
+              { n: "ePacket LX Prime", d: 10, v: [1040319] },
+              { n: "R LN", d: 10, v: [1248585] },
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Slovenia",
+            code: "SI",
+            alias: "Slovenia SLOVENIA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [401165, 498726, 740355, 981984, 1223613] },
+              { n: "Paketpos Cepat LN", d: 10, v: [858845, 1755096, 2962230, 3565797, 5377509, 6885921] },
+              { n: "Pos Ekspor", d: 6, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 10, v: [1394169] },
+              { n: "ePacket LX Prime", d: 10, v: [1444810] },
+            ],
+          },
+          {
+            name: "Somalia",
+            code: "SO",
+            alias: "Somalia SOMALIA",
+            s: [
+              { n: "R LN", d: 10, v: [1068627] },
+            ],
+          },
+          {
+            name: "Somalia Utara",
+            code: "XS",
+            alias: "REP OF NORTH SOMALIA REP OF NORTH SOMALIA",
+            s: [],
+          },
+          {
+            name: "Spanyol",
+            code: "ES",
+            alias: "Spain",
+            s: [
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1180848] },
+            ],
+          },
+          {
+            name: "Sri Lanka",
+            code: "LK",
+            alias: "Sri Lanka SRI LANKA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 45, v: [226161, 280350, 415117, 548265, 683032] },
+              { n: "Paketpos Cepat LN", d: 8, v: [514599, 955395, 1542786, 1836987, 2718579, 3452565] },
+              { n: "Pos Ekspor", d: 5, v: [835086, 883614, 1277904, 1551885, 2153430, 2818668] },
+              { n: "R LN", d: 8, v: [894735] },
+            ],
+          },
+          {
+            name: "Sudan",
+            code: "SD",
+            alias: "Sudan SUDAN",
+            s: [],
+          },
+          {
+            name: "Sudan Selatan",
+            code: "SS",
+            alias: "South Sudan SOUTH SUDAN",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+              { n: "R LN", d: 10, v: [2067495] },
+            ],
+          },
+          {
+            name: "Suriah",
+            code: "SY",
+            alias: "Syrian Arab Republic Syrian Arab Rep",
+            s: [],
+          },
+          {
+            name: "Suriname",
+            code: "SR",
+            alias: "Suriname SURINAME",
+            s: [
+              { n: "Paketpos Biasa LN", d: 80, v: [430585, 618024, 1085713, 1553402, 2021191] },
+              { n: "Paketpos Cepat LN", d: 14, v: [887658, 1726788, 2955153, 3568830, 5411883, 6946581] },
+              { n: "R LN", d: 14, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Swedia",
+            code: "SE",
+            alias: "Sweden SWEDEN",
+            s: [
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1273860] },
+            ],
+          },
+          {
+            name: "Swiss",
+            code: "CH",
+            alias: "Switzerland SWITZERLAND",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [343841, 430585, 647444, 865820, 1082579] },
+              { n: "Paketpos Cepat LN", d: 9, v: [793635, 1516500, 2478972, 2960208, 4403916, 5608017] },
+              { n: "EMS Barang", d: 6, v: [1063572, 1633776, 2545698, 3114891, 4368531, 5507928] },
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1301157] },
+            ],
+          },
+          {
+            name: "Taiwan",
+            code: "TW",
+            alias: "Taiwan, Province of China TAIWAN",
+            s: [
+              { n: "Paketpos Biasa LN", d: 45, v: [269533, 342325, 526630, 709419, 893724] },
+              { n: "Paketpos Cepat LN", d: 8, v: [491852, 837614, 1319861, 1560984, 2284860, 2887922] },
+              { n: "EMS Barang", d: 6, v: [563127, 938208, 1402257, 1692414, 2329344, 2909658] },
+              { n: "Pos Ekspor", d: 5, v: [835086, 883614, 1277904, 1551885, 2153430, 2818668] },
+              { n: "R LN", d: 7, v: [942252] },
+              { n: "ePacket LX Prime", d: 7, v: [1070649] },
+            ],
+          },
+          {
+            name: "Tajikistan",
+            code: "TJ",
+            alias: "Tajikistan TAJIKISTAN",
+            s: [
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+              { n: "R LN", d: 10, v: [1645908] },
+            ],
+          },
+          {
+            name: "Tanjung Verde",
+            code: "CV",
+            alias: "Cabo Verde CAPE VERDE",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [1085309, 1731843, 3025418, 3672458, 5613072, 7230167] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Tanzania",
+            code: "TZ",
+            alias: "Tanzania, United Republic of TANZANIA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [997857, 1579182, 2741832, 3323157, 5067132, 6520445] },
+              { n: "R LN", d: 10, v: [1175793] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Thailand",
+            code: "TH",
+            alias: "",
+            s: [
+              { n: "Paketpos Biasa LN", d: 30, v: [210692, 260231, 385697, 509544, 635009] },
+              { n: "EMS Barang", d: 5, v: [368004, 632886, 963483, 1185903, 1581204, 1940109] },
+              { n: "Paketpos Cepat LN", d: 6, v: [376598, 577787, 979659, 1180848, 1783404, 2285871] },
+              { n: "ePacket LP APP", d: 6, v: [650073] },
+              { n: "Pos Ekspor", d: 4, v: [974604, 1178826, 2133210, 2728689, 4038945, 5230914] },
+            ],
+          },
+          {
+            name: "Timor Leste",
+            code: "TL",
+            alias: "Timor-Leste Timor Leste",
+            s: [
+              { n: "Pos Ekspor", d: 5, v: [835086, 883614, 1277904, 1551885, 2153430, 2818668] },
+            ],
+          },
+          {
+            name: "Tiongkok",
+            code: "CN",
+            alias: "China CHINA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 45, v: [339191, 441403, 698500, 954081, 1211178] },
+              { n: "EMS Barang", d: 6, v: [576270, 1132320, 2037165, 3152298, 3839778, 4464576] },
+              { n: "Paketpos Cepat LN", d: 7, v: [578292, 1067616, 1719711, 2045253, 3022890, 3837756] },
+              { n: "Pos Ekspor", d: 5, v: [835086, 883614, 1277904, 1551885, 2153430, 2818668] },
+              { n: "R LN", d: 7, v: [1005945] },
+              { n: "ePacket LX Prime", d: 7, v: [1068627] },
+            ],
+          },
+          {
+            name: "Togo",
+            code: "TG",
+            alias: "Togo TOGO",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [495693, 704768, 1229780, 1753276, 2278289] },
+              { n: "Paketpos Cepat LN", d: 10, v: [929109, 1834965, 3109836, 3746766, 5658567, 7250892] },
+              { n: "R LN", d: 10, v: [1284981] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Tonga",
+            code: "TO",
+            alias: "Tonga TONGA",
+            s: [
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Trinidad dan Tobago",
+            code: "TT",
+            alias: "Trinidad and Tobago TRINIDAD AND TOBAGO",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [1291047, 2101869, 3724019, 4535346, 6968318, 8995878] },
+              { n: "R LN", d: 10, v: [1380015] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Tristan da Cunha",
+            code: "TA",
+            alias: "TRISTAN DA CUNHA TRISTAN DA CUNHA",
+            s: [],
+          },
+          {
+            name: "Tunisia",
+            code: "TN",
+            alias: "Tunisia TUNISIA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [1004934, 1643886, 2677128, 3195771, 4839152, 6208551] },
+              { n: "R LN", d: 10, v: [1022121] },
+              { n: "Pos Ekspor", d: 8, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Turki",
+            code: "TR",
+            alias: "Türkiye TURKEY",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [283484, 363960, 563835, 763608, 964898] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1060034, 1636809, 2727173, 3282717, 4949856, 6339476] },
+              { n: "R LN", d: 10, v: [1259706] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Turkmenistan",
+            code: "TM",
+            alias: "Turkmenistan TURKMENISTAN",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [646535, 1024143, 1779866, 2157980, 3291816, 4236596] },
+              { n: "Pos Ekspor", d: 7, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+            ],
+          },
+          {
+            name: "Tuvalu",
+            code: "TV",
+            alias: "Tuvalu TUVALU",
+            s: [
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Uganda",
+            code: "UG",
+            alias: "Uganda UGANDA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [946296, 1496786, 2597765, 3148254, 4799217, 6175694] },
+              { n: "R LN", d: 10, v: [1068627] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Ukraina",
+            code: "UA",
+            alias: "Ukraine UKRAINE",
+            s: [
+              { n: "R LN", d: 10, v: [1260717] },
+            ],
+          },
+          {
+            name: "Uni Emirat Arab",
+            code: "AE",
+            alias: "UAE Dubai",
+            s: [
+              { n: "Paketpos Cepat LN", d: 9, v: [480225, 877548, 1406301, 1671183, 2464818, 3127023] },
+              { n: "Pos Ekspor", d: 5, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "R LN", d: 9, v: [865416] },
+            ],
+          },
+          {
+            name: "Uruguay",
+            code: "UY",
+            alias: "Uruguay URUGUAY",
+            s: [
+              { n: "Paketpos Biasa LN", d: 70, v: [610240, 850352, 1449673, 2049095, 2648416] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1142430, 1918878, 3172518, 3799338, 5689908, 7314080] },
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Uzbekistan",
+            code: "UZ",
+            alias: "Uzbekistan UZBEKISTAN",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [1121705, 2005824, 3209925, 3811470, 5618127, 7122495] },
+              { n: "R LN", d: 10, v: [1184892] },
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Vanuatu",
+            code: "VU",
+            alias: "Vanuatu VANUATU",
+            s: [
+              { n: "R LN", d: 10, v: [1549863] },
+              { n: "Pos Ekspor", d: 6, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Vatikan",
+            code: "VA",
+            alias: "Holy See (Vatican City State) VATICAN",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [336158, 436752, 686166, 935478, 1184892] },
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+            ],
+          },
+          {
+            name: "Venezuela",
+            code: "VE",
+            alias: "Venezuela, Bolivarian Republic of VENEZUELA",
+            s: [
+              { n: "Paketpos Biasa LN", d: 90, v: [514195, 740355, 1305605, 1870957, 2437824] },
+              { n: "Paketpos Cepat LN", d: 10, v: [954890, 1558962, 2695832, 3276146, 5017088, 6467873] },
+              { n: "R LN", d: 10, v: [1405371] },
+              { n: "Pos Ekspor", d: 7, v: [2428422, 3782151, 5946702, 7257969, 10009911, 12511125] },
+            ],
+          },
+          {
+            name: "Vietnam",
+            code: "VN",
+            alias: "Viet Nam VIET NAM",
+            s: [
+              { n: "Paketpos Biasa LN", d: 30, v: [269533, 316039, 353142, 631976, 783727] },
+              { n: "Paketpos Cepat LN", d: 7, v: [402378, 745107, 1201068, 1429554, 2115012, 2686227] },
+              { n: "EMS Barang", d: 6, v: [438774, 792624, 1264761, 1575138, 2165562, 2702403] },
+              { n: "ePacket LP APP", d: 7, v: [650073] },
+              { n: "Pos Ekspor", d: 5, v: [835086, 883614, 1277904, 1551885, 2153430, 2818668] },
+            ],
+          },
+          {
+            name: "Wilayah Palestina",
+            code: "PS",
+            alias: "Palestine, State of PALESTINIAN TERITORY OCCUPIED",
+            s: [],
+          },
+          {
+            name: "Yaman",
+            code: "YE",
+            alias: "Yemen YEMEN",
+            s: [],
+          },
+          {
+            name: "Yordania",
+            code: "JO",
+            alias: "Jordan JORDAN",
+            s: [
+              { n: "Paketpos Biasa LN", d: 60, v: [419767, 594771, 1036174, 1476060, 1915845] },
+              { n: "Pos Ekspor", d: 6, v: [849240, 1473027, 2362707, 2898537, 4036923, 5072187] },
+              { n: "Paketpos Cepat LN", d: 10, v: [885636, 1399224, 2426400, 2939988, 4480752, 5764722] },
+              { n: "R LN", d: 10, v: [1013022] },
+            ],
+          },
+          {
+            name: "Yunani",
+            code: "GR",
+            alias: "Greece GREECE",
+            s: [
+              { n: "Pos Ekspor", d: 5, v: [1082781, 1909779, 2961219, 3607248, 5052978, 6367278] },
+              { n: "R LN", d: 9, v: [1232409] },
+            ],
+          },
+          {
+            name: "Zaire",
+            code: "ZR",
+            alias: "ZAIRE ZAIRE",
+            s: [],
+          },
+          {
+            name: "Zambia",
+            code: "ZM",
+            alias: "Zambia ZAMBIA",
+            s: [
+              { n: "Paketpos Cepat LN", d: 10, v: [977132, 1556940, 2716557, 3296366, 5035791, 6485565] },
+              { n: "R LN", d: 10, v: [1158606] },
+              { n: "Pos Ekspor", d: 7, v: [1580193, 2932911, 5097462, 6409740, 9161682, 11661885] },
+            ],
+          },
+          {
+            name: "Zimbabwe",
+            code: "ZW",
+            alias: "Zimbabwe ZIMBABWE",
+            s: [
+              { n: "Pos Ekspor", d: 7, v: [952362, 1784415, 3115902, 3923691, 5617116, 7156869] },
+              { n: "Paketpos Cepat LN", d: 10, v: [1054979, 1656018, 2858603, 3459642, 5263266, 6766118] },
+              { n: "R LN", d: 10, v: [1279926] },
+            ],
+          },
+        ],
+        sizes = [
+          "37×32×8",
+          "42×32×16",
+          "42×32×31",
+          "47×37×31",
+          "62×42×31",
+          "62×42×41",
+        ],
+        g = ["300", "900", "1.800", "2.400", "3.400", "5.400"];
+
+      const el = (id) => document.getElementById(id);
+      const currency = new Intl.NumberFormat("id-ID");
+      const rp = (price) => "Rp" + currency.format(price);
+      const filters = el("filters");
+      const countryInput = el("q");
+      const boxSelect = el("box");
+      const sortSelect = el("mode");
+      const daysSelect = el("days");
+      const table = el("tbl");
+
+      el("country-total").textContent = db.length;
+      el("box-total").textContent = sizes.length;
+      el("rate-total").textContent = currency.format(
+        db.reduce(
+          (count, country) =>
+            count +
+            country.s.reduce(
+              (total, service) => total + service.v.filter(Boolean).length,
+              0
+            ),
+          0
+        )
+      );
+
+      sizes.forEach((size, index) => {
+        boxSelect.add(
+          new Option(`Dus ${index + 1} · ${size} cm · ${g[index]} g`, index)
+        );
+      });
+
+      function renderRate(country, index, maxDays, fastest) {
+        const services = country.s.filter(
+          (service) => service.v[index] && service.d <= maxDays
+        );
+        services.sort((a, b) =>
+          fastest
+            ? a.d - b.d || a.v[index] - b.v[index]
+            : a.v[index] - b.v[index] || a.d - b.d
+        );
+
+        const best = services[0];
+        if (!best) {
+          return '<td class="unavailable" aria-label="Tidak ada layanan yang sesuai">—</td>';
+        }
+
+        const items = services
+          .map(
+            (service) => `
+        <li>${service.n} · ${service.d} hari<br><strong>${rp(service.v[index])}</strong></li>
+      `
+          )
+          .join("");
+        return `
+        <td>
+          <details>
+            <summary>
+              <span class="price">${rp(best.v[index])}</span>
+              <span class="cell-note">${best.n} · ${best.d} hari</span>
+            </summary>
+            <ul class="services">${items}</ul>
+          </details>
+        </td>`;
+      }
+
+      function render() {
+        const query = countryInput.value.trim().toLowerCase();
+        const selectedBox = Number(boxSelect.value);
+        const maxDays = Number(daysSelect.value);
+        const fastest = sortSelect.value === "fastest";
+        const columns =
+          selectedBox === -1 ? sizes.map((_, index) => index) : [selectedBox];
+        const countries = db.filter((country) =>
+          `${country.name} ${country.code} ${country.alias}`
+            .toLowerCase()
+            .includes(query)
+        );
+        const hasResults = countries.length > 0;
+
+        el("msg").textContent =
+          `${countries.length} negara · ${sortSelect.selectedOptions[0].text} · ${daysSelect.selectedOptions[0].text}`;
+        el("table-scroll").hidden = !hasResults;
+        el("table-help").hidden = !hasResults;
+        el("results-note").hidden = !hasResults;
+        el("empty").hidden = hasResults;
+        el("reset").hidden =
+          !countryInput.value &&
+          selectedBox === -1 &&
+          maxDays === 999 &&
+          !fastest;
+
+        const headers = columns
+          .map(
+            (index) => `
+        <th scope="col">Dus ${index + 1} · ${g[index]} g
+          <span class="cell-note">${sizes[index]} cm</span>
+        </th>`
+          )
+          .join("");
+        const rows = countries
+          .map(
+            (country) => `
+        <tr>
+          <th scope="row">${country.name}<span class="cell-note">${country.code}</span></th>
+          ${columns.map((index) => renderRate(country, index, maxDays, fastest)).join("")}
+        </tr>`
+          )
+          .join("");
+
+        table.innerHTML = `<thead><tr><th scope="col">Negara</th>${headers}</tr></thead><tbody>${rows}</tbody>`;
+      }
+
+      filters.addEventListener("input", render);
+      filters.addEventListener("submit", (event) => event.preventDefault());
+      filters.addEventListener("reset", () => {
+        countryInput.focus();
+        queueMicrotask(render);
+      });
+      el("print").addEventListener("click", () => window.print());
+      render();
+    </script>
+  </body>
+</html>
